@@ -55,4 +55,7 @@ Rails.application.configure do
   config.active_record.encryption.primary_key = "test" * 8
   config.active_record.encryption.deterministic_key = "test" * 8
   config.active_record.encryption.key_derivation_salt = "test" * 8
+
+  # Use the test adapter so have_enqueued_job assertions work.
+  config.active_job.queue_adapter = :test
 end

@@ -29,3 +29,9 @@
 
 en:
   hello: "Hello world"
+  accounts:
+    created: 'Account added.'
+    updated: 'Account updated.'
+    destroyed: 'Account removed.'
+    sync_started: 'Syncing %{label}…'
+    sync_all_started: 'Syncing all accounts…'
