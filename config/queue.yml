@@ -3,9 +3,11 @@ default: &default
     - polling_interval: 1
       batch_size: 500
   workers:
+    # threads: 1 — PsnSession mutates ENV["PSN_NPSSO"] during auth; concurrent
+    # threads would race on that global state, so jobs must run sequentially.
     - queues: "*"
-      threads: 3
-      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      threads: 1
+      processes: 1
       polling_interval: 0.1
 
 development:
