@@ -28,12 +28,26 @@ accounts, a user-search endpoint to resolve PSN online IDs to account IDs.
 ## Tech stack
 
 - Rails 8.1, Ruby 3.4, SQLite
-- `psn-client` gem referenced as a local path gem (`path: "../psn-client"`)
+- `psn-client` gem from RubyGems (`gem "psn-client"`)
 - Solid Queue (Rails built-in) for background sync jobs
 - Propshaft + importmap + Turbo + Stimulus (Rails defaults)
 - Tailwind CSS (`tailwindcss-rails`)
 - RSpec for tests; WebMock + VCR for stubbing PSN HTTP; Factory Bot for fixtures
-- rubocop-rails-omakase for styling (matches sibling `ps3_game_manager`)
+- RuboCop configured to mirror the `psn-client` gem's rules (see below) — not
+  rubocop-rails-omakase
+
+### RuboCop configuration
+
+Mirror the `psn-client` gem's setup, adapted for a Rails app:
+
+- Plugins: `rubocop-performance`, `rubocop-rake`, `rubocop-rspec`, plus
+  `rubocop-rails` (the one Rails-specific addition, since this is a Rails app).
+- `AllCops`: `NewCops: enable`, `TargetRubyVersion: 3.4`.
+- RSpec relaxations carried over from psn-client: `RSpec/ExampleLength` Max 15,
+  `RSpec/MultipleExpectations` Max 3, `RSpec/MultipleMemoizedHelpers` Max 10,
+  `RSpec/NestedGroups` Max 4.
+- Exclude generated Rails files (`db/schema.rb`, `db/migrate/*`, `bin/*`,
+  `config/**/*` as needed) the way a Rails RuboCop setup normally does.
 
 ## Architecture overview
 
@@ -196,7 +210,8 @@ Relationships: the **grid** = `games` × `account_games`; the
 
 ## Build order (high level — full plan to follow)
 
-1. `rails new` with the chosen stack; wire up `psn-client` path gem.
+1. `rails new` with the chosen stack; add `psn-client` from RubyGems; set up
+   the RuboCop config mirroring psn-client.
 2. Migrations + models for the six tables.
 3. `PsnSession` + account CRUD + NPSSO encryption.
 4. `AccountSyncJob` (summary + titles) → grid populated.
