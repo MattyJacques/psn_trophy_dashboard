@@ -9,18 +9,28 @@ RSpec.describe PsnSession do
     allow(PSN::Client::Trophies).to receive(:new).and_return(trophies_client)
   end
 
-  it "authenticates with the account's own npsso for own_npsso accounts" do
+  it "sets PSN_NPSSO to the account's own npsso during authentication" do
     account = create(:account, auth_mode: :own_npsso, npsso: 'my-token')
+    npsso_during_auth = nil
     allow(PSN::Client::Auth).to receive(:authenticate) do
-      expect(ENV.fetch('PSN_NPSSO')).to eq('my-token')
+      npsso_during_auth = ENV.fetch('PSN_NPSSO', nil)
       'access-token'
     end
+
+    described_class.new(account).trophies
+
+    expect(npsso_during_auth).to eq('my-token')
+    expect(PSN::Client::Trophies).to have_received(:new).with('access-token')
+  end
+
+  it "returns the trophies client and user_id 'me' for own_npsso accounts" do
+    account = create(:account, auth_mode: :own_npsso, npsso: 'my-token')
+    allow(PSN::Client::Auth).to receive(:authenticate).and_return('access-token')
 
     session = described_class.new(account)
 
     expect(session.trophies).to eq(trophies_client)
     expect(session.user_id).to eq('me')
-    expect(PSN::Client::Trophies).to have_received(:new).with('access-token')
   end
 
   it 'authenticates with a reader and uses the account_id for public accounts' do

@@ -30,4 +30,9 @@ RSpec.describe Account do
     reader = create(:account, auth_mode: :own_npsso)
     expect(described_class.default_reader).to eq(reader)
   end
+
+  it 'returns nil when there are no own_npsso accounts' do
+    create(:account, :public_account)
+    expect(described_class.default_reader).to be_nil
+  end
 end

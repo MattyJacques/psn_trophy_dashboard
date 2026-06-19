@@ -14,5 +14,7 @@ class Account < ApplicationRecord
   validates :account_id, presence: true, uniqueness: true
   validates :npsso, presence: true, if: :auth_mode_own_npsso?
 
-  scope :default_reader, -> { auth_mode_own_npsso.first }
+  def self.default_reader
+    auth_mode_own_npsso.first
+  end
 end

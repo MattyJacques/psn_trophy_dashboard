@@ -31,7 +31,7 @@ class PsnSession
   def authenticating_account
     return @account if @account.auth_mode_own_npsso?
 
-    reader = @reader || Account.auth_mode_own_npsso.first
+    reader = @reader || Account.default_reader
     raise NoReaderError, 'no own_npsso account available to read public data' unless reader
 
     reader
