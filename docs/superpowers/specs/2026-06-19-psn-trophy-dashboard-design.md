@@ -205,6 +205,10 @@ Relationships: the **grid** = `games` × `account_games`; the
 - **WebMock + VCR** — recorded PSN JSON fixtures; no live API calls in the suite.
 - **TDD** for the comparison/grid logic and sync services (where bugs hide).
 - Factory Bot for fixtures.
+- **SimpleCov** for coverage tracking, mirroring the `psn-client` setup: started
+  at the top of `spec_helper`, filtering `/spec/` and grouping by Rails layer
+  (models, services, jobs, controllers). Adds the `simplecov` gem to the test
+  group.
 - `PsnSession`, `AccountSyncJob`, `GameSyncService` are isolated, injectable
   units, each testable without the others.
 
