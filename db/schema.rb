@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_19_230454) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_19_230824) do
   create_table "account_games", force: :cascade do |t|
     t.integer "account_id", null: false
     t.datetime "created_at", null: false
@@ -26,6 +26,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_19_230454) do
     t.index ["account_id", "game_id"], name: "index_account_games_on_account_id_and_game_id", unique: true
     t.index ["account_id"], name: "index_account_games_on_account_id"
     t.index ["game_id"], name: "index_account_games_on_game_id"
+  end
+
+  create_table "account_trophies", force: :cascade do |t|
+    t.integer "account_id", null: false
+    t.datetime "created_at", null: false
+    t.boolean "earned", default: false, null: false
+    t.datetime "earned_at"
+    t.integer "trophy_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "trophy_id"], name: "index_account_trophies_on_account_id_and_trophy_id", unique: true
+    t.index ["account_id"], name: "index_account_trophies_on_account_id"
+    t.index ["trophy_id"], name: "index_account_trophies_on_trophy_id"
   end
 
   create_table "accounts", force: :cascade do |t|
@@ -64,6 +76,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_19_230454) do
     t.index ["np_communication_id"], name: "index_games_on_np_communication_id", unique: true
   end
 
+  create_table "trophies", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "detail"
+    t.integer "game_id", null: false
+    t.string "group_id"
+    t.boolean "hidden", default: false, null: false
+    t.string "icon_url"
+    t.string "name"
+    t.integer "psn_trophy_id", null: false
+    t.string "trophy_type"
+    t.datetime "updated_at", null: false
+    t.index ["game_id", "psn_trophy_id"], name: "index_trophies_on_game_id_and_psn_trophy_id", unique: true
+    t.index ["game_id"], name: "index_trophies_on_game_id"
+  end
+
   add_foreign_key "account_games", "accounts"
   add_foreign_key "account_games", "games"
+  add_foreign_key "account_trophies", "accounts"
+  add_foreign_key "account_trophies", "trophies"
+  add_foreign_key "trophies", "games"
 end
