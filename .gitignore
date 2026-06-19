@@ -1,5 +1,13 @@
 # Rails build artifacts (project scaffolded after spec approval)
+/.claude/settings.local.json
 /log/*
 /tmp/*
 /storage/*
 *.sqlite3*
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
