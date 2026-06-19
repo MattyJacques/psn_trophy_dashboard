@@ -1,0 +1,5 @@
+# Rails build artifacts (project scaffolded after spec approval)
+/log/*
+/tmp/*
+/storage/*
+*.sqlite3*
