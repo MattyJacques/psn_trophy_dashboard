@@ -15,9 +15,14 @@ class GamesController < ApplicationController
     GameSyncService.new(@game, accounts: @accounts.to_a).call if @game.trophies.none?
     @trophies = @game.trophies.order(:psn_trophy_id)
     @earned_index = build_earned_index(@trophies)
+    @target = find_target_account
   end
 
   private
+
+  def find_target_account
+    @accounts.find { |a| a.id.to_s == params[:target].to_s }
+  end
 
   def build_earned_index(trophies)
     AccountTrophy.where(trophy_id: trophies.map(&:id))
