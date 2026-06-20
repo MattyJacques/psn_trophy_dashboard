@@ -20,7 +20,18 @@ RSpec.describe 'Game checklist mode' do
 
     get game_path(game, target: newest.id)
 
-    expect(response.body).to include('Tough One')
-    expect(response.body).to include('Veteran') # shown as "already earned on"
+    expect(response.body).to include('already earned on Veteran')
+    expect(response.body).not_to include('opacity-40')
+  end
+
+  it 'greys out trophies the target has already earned', :aggregate_failures do
+    trophy = create(:trophy, game: game, name: 'Easy Win')
+    create(:account_trophy, account: newest, trophy: trophy, earned: true)
+    create(:account_trophy, account: veteran, trophy: trophy, earned: true)
+
+    get game_path(game, target: newest.id)
+
+    expect(response.body).to include('opacity-40')
+    expect(response.body).not_to include('already earned on')
   end
 end

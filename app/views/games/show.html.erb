@@ -39,10 +39,12 @@
               <% end %>
             </td>
           <% end %>
-          <% if @target && !earned_by_target %>
+          <% if @target %>
             <td class="px-3 text-sm text-amber-700">
-              <% others = @accounts.reject { |a| a == @target }.select { |a| @earned_index[[a.id, trophy.id]]&.earned } %>
-              <% if others.any? %>already earned on <%= others.map(&:label).to_sentence %><% end %>
+              <% unless earned_by_target %>
+                <% others = @accounts.reject { |a| a == @target }.select { |a| @earned_index[[a.id, trophy.id]]&.earned } %>
+                <% if others.any? %>already earned on <%= others.map(&:label).to_sentence %><% end %>
+              <% end %>
             </td>
           <% end %>
         </tr>
