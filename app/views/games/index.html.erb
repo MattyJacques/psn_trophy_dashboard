@@ -1,0 +1,42 @@
+<div class="p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-2xl font-bold">Trophy Dashboard</h1>
+    <%= link_to "Accounts", accounts_path, class: "px-3 py-2 bg-gray-800 text-white rounded" %>
+  </div>
+
+  <%= form_with url: root_path, method: :get, class: "flex gap-2 mb-4" do %>
+    <%= text_field_tag :q, params[:q], placeholder: "Search title…", class: "border rounded p-2" %>
+    <%= select_tag :filter, options_for_select(
+      [["All", ""], ["Incomplete", "incomplete"], ["Platinum earned", "platinum"], ["Owned by newest", "owned_by_newest"]],
+      params[:filter]), class: "border rounded p-2" %>
+    <%= select_tag :sort, options_for_select([["Name", "name"], ["Progress", "progress"]], params[:sort]), class: "border rounded p-2" %>
+    <%= submit_tag "Apply", class: "px-3 py-2 bg-blue-600 text-white rounded" %>
+  <% end %>
+
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="border-b text-left">
+        <th class="py-2">Game</th>
+        <% @accounts.each do |account| %>
+          <th class="px-3"><%= account.label %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @games.each do |game| %>
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-2">
+            <%= link_to game.title_name, game_path(game), class: "font-medium text-blue-700" %>
+            <span class="ml-2 text-xs bg-gray-200 px-2 py-1 rounded"><%= game.platform %></span>
+          </td>
+          <% @accounts.each do |account| %>
+            <% ag = progress_for(@progress_index, account, game) %>
+            <td class="px-3 text-center">
+              <%= ag ? "#{ag.progress}%" : "—" %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

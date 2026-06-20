@@ -13,5 +13,6 @@ Rails.application.routes.draw do
     member { post :sync }
     collection { post :sync_all }
   end
+  resources :games, only: %i[index show]
   root "games#index"
 end
