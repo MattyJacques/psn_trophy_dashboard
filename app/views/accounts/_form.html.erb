@@ -1,0 +1,13 @@
+<%= form_with model: account, class: "p-6 max-w-md mx-auto space-y-4" do |f| %>
+  <% if account.errors.any? %>
+    <div class="bg-red-100 text-red-700 p-3 rounded">
+      <%= account.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+  <div><%= f.label :label %><%= f.text_field :label, class: "w-full border rounded p-2" %></div>
+  <div><%= f.label :online_id %><%= f.text_field :online_id, class: "w-full border rounded p-2" %></div>
+  <div><%= f.label :account_id, "Numeric account ID" %><%= f.text_field :account_id, class: "w-full border rounded p-2" %></div>
+  <div><%= f.label :auth_mode %><%= f.select :auth_mode, Account.auth_modes.keys.map { |k| [k.humanize, k] }, {}, class: "w-full border rounded p-2" %></div>
+  <div><%= f.label :npsso, "NPSSO (own_npsso only)" %><%= f.text_field :npsso, class: "w-full border rounded p-2" %></div>
+  <%= f.submit "Save", class: "px-4 py-2 bg-blue-600 text-white rounded" %>
+<% end %>
