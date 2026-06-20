@@ -29,7 +29,7 @@ AllCops:
 RSpec/ExampleLength:
   Max: 15
 RSpec/MultipleExpectations:
-  Max: 3
+  Max: 4
 RSpec/MultipleMemoizedHelpers:
   Max: 10
 RSpec/NestedGroups:

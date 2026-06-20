@@ -14,7 +14,7 @@ RSpec.describe 'Game show' do
 
     get game_path(game)
 
-    expect(GameSyncService).to have_received(:new)
+    expect(GameSyncService).to have_received(:new).with(game, accounts: [account])
   end
 
   it 'renders cached trophies with earned status' do
@@ -24,7 +24,9 @@ RSpec.describe 'Game show' do
 
     get game_path(game)
 
+    expect(response).to have_http_status(:ok)
     expect(response.body).to include('All Done')
     expect(response.body).to include('Main')
+    expect(response.body).to include('✓')
   end
 end
