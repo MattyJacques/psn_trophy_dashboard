@@ -17,7 +17,7 @@ RSpec.describe 'Game show' do
     expect(GameSyncService).to have_received(:new).with(game, accounts: [account])
   end
 
-  it 'renders cached trophies with earned status' do
+  it 'renders cached trophies with earned status', :aggregate_failures do
     allow(GameSyncService).to receive(:new).and_return(instance_double(GameSyncService, call: game))
     trophy = create(:trophy, game: game, name: 'All Done')
     create(:account_trophy, account: account, trophy: trophy, earned: true)
