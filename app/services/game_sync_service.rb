@@ -9,6 +9,8 @@ class GameSyncService
   end
 
   def call
+    return @game if @accounts.empty?
+
     sync_definitions
     @accounts.each { |account| sync_earned(account) }
     @game

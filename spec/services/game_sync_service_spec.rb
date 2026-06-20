@@ -59,4 +59,35 @@ RSpec.describe GameSyncService do
     expect(game.trophies.count).to eq(1)
     expect(AccountTrophy.count).to eq(1)
   end
+
+  context 'when an account has no AccountGame for the game' do
+    let(:unowned_account) { create(:account) }
+    let(:unowned_client) { instance_double(PSN::Client::Trophies) }
+    let(:unowned_session) { instance_double(PsnSession, trophies: unowned_client, user_id: 'other') }
+
+    it 'skips earned-trophy sync for that account' do
+      allow(unowned_client).to receive(:title_trophies)
+        .with(np_communication_id: 'NPWR20188_00', np_service_name: 'trophy2').and_return(definitions)
+      allow(unowned_client).to receive(:earned_trophies)
+
+      session_for = lambda do |a|
+        a == account ? session : unowned_session
+      end
+
+      described_class.new(game, accounts: [account, unowned_account], session_for: session_for).call
+
+      trophy = game.trophies.find_by(psn_trophy_id: 0)
+      expect(AccountTrophy.where(account: unowned_account, trophy: trophy)).not_to exist
+      expect(unowned_client).not_to have_received(:earned_trophies)
+    end
+  end
+
+  context 'when accounts list is empty' do
+    it 'does not raise and creates no trophies' do
+      expect do
+        described_class.new(game, accounts: [], session_for: ->(_a) { session }).call
+      end.not_to raise_error
+      expect(game.trophies.count).to eq(0)
+    end
+  end
 end
