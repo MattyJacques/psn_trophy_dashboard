@@ -18,7 +18,12 @@
       <tr class="border-b text-left">
         <th class="py-2">Game</th>
         <% @accounts.each do |account| %>
-          <th class="px-3"><%= account.label %></th>
+          <th class="px-3">
+            <%= account.label %>
+            <% if account.needs_reauth %>
+              <span class="block text-xs text-red-600">needs re-auth</span>
+            <% end %>
+          </th>
         <% end %>
       </tr>
     </thead>
