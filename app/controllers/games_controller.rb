@@ -9,7 +9,20 @@ class GamesController < ApplicationController
                                  .index_by { |ag| [ag.account_id, ag.game_id] }
   end
 
+  def show
+    @game = Game.find(params.expect(:id))
+    @accounts = @game.accounts.order(:label)
+    GameSyncService.new(@game, accounts: @accounts.to_a).call if @game.trophies.none?
+    @trophies = @game.trophies.order(:psn_trophy_id)
+    @earned_index = build_earned_index(@trophies)
+  end
+
   private
+
+  def build_earned_index(trophies)
+    AccountTrophy.where(trophy_id: trophies.map(&:id))
+                 .index_by { |at| [at.account_id, at.trophy_id] }
+  end
 
   def filtered_games
     scope = Game.joins(:account_games).distinct
